@@ -1,54 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial;
-    background: #f2f5fa;
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
     margin: 0;
-    padding: 20px;
+    color: #27324b;
+}
+
+header {
+    background: #344f91;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin-bottom: 0;
 }
 
 .container {
-    background: white;
-    max-width: 700px;
-    margin: auto;
+    max-width: 850px;
+    margin: 30px auto;
     padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px #ccc;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #dce1ed;
 }
 
-h1, h2 {
-    text-align: center;
-    color: #263c70;
+h2 {
+    color: #344f91;
 }
 
-select, button {
-    padding: 10px;
-    margin: 10px 0;
+.settings {
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+select {
     width: 100%;
-    border-radius: 5px;
-    border: 1px solid #aaa;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 button {
-    background: #3459a5;
+    background: #405da5;
     color: white;
-    cursor: pointer;
     border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
 }
 
 button:hover {
-    background: #203c79;
+    background: #263f7d;
 }
 
-.question {
-    background: #f4f6fc;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 8px;
+.settings button,
+.submit-btn {
+    width: 100%;
 }
 
-.timer {
-    text-align: right;
-    color: red;
+.hidden {
+    display: none;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
     font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#timer {
+    color: #e34c4c;
+}
+
+.progress {
+    height: 10px;
+    background: #e1e5ef;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#progressBar {
+    height: 10px;
+    width: 0%;
+    background: #4cba85;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #68738b;
+}
+
+#questionText {
+    margin: 25px 0;
+    color: #273c70;
+}
+
+#options label {
+    display: block;
+    background: #f2f4fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 12px 0;
+    cursor: pointer;
+    border: 1px solid #e0e4ed;
+}
+
+#options label:hover {
+    background: #e6ecfc;
+}
+
+#options input {
+    margin-right: 10px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+}
+
+.review-btn {
+    background: #d59b37;
+}
+
+#palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#palette button {
+    width: 42px;
+    height: 42px;
+    padding: 5px;
+    margin: 0;
+    background: #dce2ee;
+    color: #26324a;
+}
+
+#palette button.answered {
+    background: #4cba85;
+    color: white;
+}
+
+#palette button.marked {
+    background: #e4a63f;
+    color: white;
+}
+
+#palette button.current {
+    outline: 3px solid #344f91;
+}
+
+.submit-btn {
+    background: #dc5252;
+}
+
+.score-circle {
+    background: #e9f3ed;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-circle h1 {
+    color: #269765;
+    margin: 0;
+}
+
+.score-circle p {
+    margin: 5px;
+}
+
+.result-details {
+    background: #f3f5fb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.answer-item {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    background: #f3f5fb;
 }
 
 .correct {
@@ -59,7 +227,36 @@ button:hover {
     color: red;
 }
 
-#result {
+.history {
+    margin-top: 35px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.history-item {
+    background: #f3f5fb;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 7px;
+}
+
+footer {
     text-align: center;
-    margin-top: 20px;
+    padding: 20px;
+    color: #777;
+}
+
+@media(max-width: 600px) {
+    .container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .quiz-top {
+        gap: 10px;
+    }
 }

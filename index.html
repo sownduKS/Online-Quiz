@@ -1,46 +1,142 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Online Quiz Platform</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Online Quiz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<header>
+    <h1>QuizMaster</h1>
+    <p>Learn. Practice. Test Your Knowledge.</p>
+</header>
+
 <div class="container">
 
-    <h1>Online Quiz Platform</h1>
+    <!-- HOME PAGE -->
+    <section id="home">
 
-    <div id="start">
-        <h2>Select Your Quiz</h2>
+        <h2>Welcome to QuizMaster!</h2>
+        <p>Select your favourite subject and start learning.</p>
 
-        <select id="quizType">
-            <option value="History">History Quiz</option>
-        </select>
+        <div class="settings">
 
-        <button onclick="startQuiz()">Start Quiz</button>
-    </div>
+            <label>Choose Category</label>
+            <select id="category">
+                <option value="All">Mixed Quiz</option>
+                <option value="History">History</option>
+                <option value="Geography">Geography</option>
+                <option value="Science">Science</option>
+                <option value="Sports">Sports</option>
+                <option value="General Knowledge">General Knowledge</option>
+            </select>
 
-    <div id="quiz" style="display:none;">
+            <label>Difficulty Level</label>
+            <select id="difficulty">
+                <option value="All">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
 
-        <div class="timer">
-            Time Left: <span id="time">60</span> seconds
+            <label>Number of Questions</label>
+            <select id="questionCount">
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+            </select>
+
+            <label class="check">
+                <input type="checkbox" id="shuffle" checked>
+                Shuffle Questions and Options
+            </label>
+
+            <button onclick="startQuiz()">Start Quiz</button>
+
         </div>
 
-        <div id="questions"></div>
+        <div class="history">
+            <h2>Recent Quiz History</h2>
+            <div id="historyList"></div>
+        </div>
 
-        <button onclick="submitQuiz()">Submit Quiz</button>
+    </section>
 
-    </div>
 
-    <div id="result"></div>
+    <!-- QUIZ PAGE -->
+    <section id="quiz" class="hidden">
 
-    <div id="history">
-        <h2>Recent Scores</h2>
-        <ul id="scoreHistory"></ul>
-    </div>
+        <div class="quiz-top">
+            <span id="categoryName"></span>
+            <span id="timer">Time: 00:00</span>
+        </div>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="quiz-info">
+            <span id="questionNumber"></span>
+            <span id="difficultyLabel"></span>
+        </div>
+
+        <h2 id="questionText"></h2>
+
+        <div id="options"></div>
+
+        <button id="markBtn" class="review-btn"
+                onclick="toggleReview()">
+            ☆ Mark for Review
+        </button>
+
+        <div class="navigation">
+            <button onclick="previousQuestion()">Previous</button>
+            <button onclick="nextQuestion()">Next</button>
+        </div>
+
+        <h3>Question Navigator</h3>
+        <div id="palette"></div>
+
+        <button class="submit-btn" onclick="submitQuiz()">
+            Submit Quiz
+        </button>
+
+    </section>
+
+
+    <!-- RESULT PAGE -->
+    <section id="result" class="hidden">
+
+        <h2>Quiz Completed!</h2>
+
+        <div class="score-circle">
+            <h1 id="finalScore"></h1>
+            <p>Your Score</p>
+        </div>
+
+        <h2 id="percentage"></h2>
+        <h3 id="feedback"></h3>
+
+        <div class="result-details" id="resultDetails"></div>
+
+        <h2>Answer Review</h2>
+        <div id="answerReview"></div>
+
+        <button onclick="goHome()">Back to Home</button>
+        <button onclick="startQuiz()">Retake Quiz</button>
+
+    </section>
 
 </div>
 
+<footer>
+    <p>© 2026 QuizMaster | Online Quiz and Assessment Platform</p>
+</footer>
+
 <script src="script.js"></script>
+
 </body>
 </html>
